@@ -127,6 +127,18 @@ class Zombie:
         else:
             return BehaviorTree.FAIL
 
+    def if_zombie_has_more_balls(self):
+        if self.ball_count >= common.boy.ball_count:
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.FAIL
+
+    def if_zombie_has_less_balls(self):
+        if self.ball_count < common.boy.ball_count:
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.FAIL
+
     def move_to_boy(self, r=0.5):
         self.state = 'Walk'
         self.move_little_to(common.boy.x, common.boy.y)
@@ -144,22 +156,13 @@ class Zombie:
 
 
     def build_behavior_tree(self):
-        a1 = Action('Set target location', self.set_target_location, 500, 50)
+        # Action 노드들
         a2 = Action('Move to', self.move_to)
-        root = move_to_target_location = Sequence('Move to target location', a1, a2)
-
         a3 = Action('Set random location', self.set_random_location)
-        root = wander = Sequence('Wander', a3, a2)
-
-        c1 = Condition('소년이 근처에 있는가?', self.if_boy_nearby, 7)
         a4 = Action('소년한테 접근', self.move_to_boy)
-        root = chase_boy = Sequence('소년을 추적', c1, a4)
+        a5 = Action('소년으로부터 도망', self.run_away_from_boy)
 
-        root = chase_or_wander = Selector('추적 아니면 방황', chase_boy, wander)
-
-        a5 = Action('다음 순찰 위치 가져오기', self.get_patrol_location)
-        root = patrol = Sequence('순찰', a5, a2)
-
-        root = patrol_or_chase = Selector('추적 아니면 순찰', chase_boy, patrol)
+        # Condition 노드들
+        c1 = Condition('소년이 7미터 이내에 있는가?', self.if_boy_nearby, 7)
 
         self.bt = BehaviorTree(root)
