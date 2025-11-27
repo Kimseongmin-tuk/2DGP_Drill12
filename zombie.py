@@ -187,6 +187,11 @@ class Zombie:
         c2 = Condition('좀비가 소년보다 공의 개수가 많거나 같은가?', self.if_zombie_has_more_balls)
         c3 = Condition('좀비가 소년보다 공의 개수가 적은가?', self.if_zombie_has_less_balls)
 
-        
+        # Sequence & Selector 노드들
+        s1 = Sequence('추적: 가까이 있고 공이 많거나 같음',c1, c2, a4)
+        s2 = Sequence('도망: 가까이 있고 공이 적음', c1, c3, a5)
+        s3 = Sequence('임의 위치로 이동', a3, a2)
+
+        root = Selector('루트', s1, s2, s3)
 
         self.bt = BehaviorTree(root)
