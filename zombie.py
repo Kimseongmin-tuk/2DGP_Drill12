@@ -167,6 +167,7 @@ class Zombie:
             return BehaviorTree.RUNNING
 
 
+
     def get_patrol_location(self):
         # 여기를 채우시오.
         self.tx, self.ty = self.patrol_locations[self.loc_no]
@@ -183,5 +184,9 @@ class Zombie:
 
         # Condition 노드들
         c1 = Condition('소년이 7미터 이내에 있는가?', self.if_boy_nearby, 7)
+        c2 = Condition('좀비가 소년보다 공의 개수가 많거나 같은가?', self.if_zombie_has_more_balls)
+        c3 = Condition('좀비가 소년보다 공의 개수가 적은가?', self.if_zombie_has_less_balls)
+
+        
 
         self.bt = BehaviorTree(root)
