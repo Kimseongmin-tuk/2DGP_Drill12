@@ -147,6 +147,25 @@ class Zombie:
         else:
             return BehaviorTree.RUNNING
 
+    def run_away_from_boy(self, r=0.5):
+        self.state = 'Walk'
+        # 소년의 반대 방향으로 이동
+        away_dir = math.atan2(self.y - common.boy.y, self.x - common.boy.x)
+        distance = RUN_SPEED_PPS * game_framework.frame_time
+        self.x += distance * math.cos(away_dir)
+        self.y += distance * math.sin(away_dir)
+        self.dir = away_dir
+
+        # 화면 경계 체크
+        self.x = max(50, min(1280 - 50, self.x))
+        self.y = max(50, min(1024 - 50, self.y))
+
+        # 7미터 이상 떨어지면 성공
+        if not self.distance_less_than(common.boy.x, common.boy.y, self.x, self.y, 7):
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.RUNNING
+
 
     def get_patrol_location(self):
         # 여기를 채우시오.
